@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plateforme Universitaire</title>
+<style>
+:root{--p:#7c6cf0;--p2:#a78bfa;--pink:#ff8fb8;--bg:#f6f4ff;--card:#fff;--txt:#2d2a4a;--mut:#8b87a8;--line:#ebe8fb;--ok:#2ea66a;--bad:#e5484d}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+header{background:linear-gradient(120deg,var(--p),var(--pink));color:#fff;padding:28px 20px 70px;text-align:center;border-radius:0 0 40px 40px}
+header h1{margin:0;font-size:1.8rem;letter-spacing:.5px}
+header p{margin:6px 0 0;opacity:.9;font-size:.95rem}
+main{max-width:1050px;margin:-48px auto 40px;padding:0 16px}
+nav{display:flex;flex-wrap:wrap;gap:8px;background:var(--card);padding:8px;border-radius:20px;box-shadow:0 8px 24px rgba(124,108,240,.15)}
+nav button{flex:1;min-width:120px;border:0;background:transparent;padding:11px 14px;border-radius:14px;font-size:.95rem;color:var(--mut);cursor:pointer;transition:.2s;font-weight:600}
+nav button:hover{background:#f1eeff;color:var(--p)}
+nav button.on{background:linear-gradient(120deg,var(--p),var(--p2));color:#fff;box-shadow:0 4px 12px rgba(124,108,240,.4)}
+.card{background:var(--card);border-radius:22px;padding:22px;margin-top:18px;box-shadow:0 6px 20px rgba(124,108,240,.08)}
+.panel{display:none}.panel.on{display:block}
+h3{margin:0 0 14px;font-size:1.05rem}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+label{display:flex;flex-direction:column;font-size:.75rem;color:var(--mut);font-weight:600;gap:4px}
+label.chk{flex-direction:row;align-items:center;gap:8px;padding-bottom:10px;font-size:.85rem}
+input,select,textarea{font:inherit;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:#fcfbff;color:var(--txt);outline:none;transition:.2s;width:100%}
+input:focus,select:focus{border-color:var(--p2);box-shadow:0 0 0 4px rgba(167,139,250,.2)}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--p)}
+button.btn{border:0;padding:10px 18px;border-radius:12px;background:linear-gradient(120deg,var(--p),var(--p2));color:#fff;font-weight:600;cursor:pointer;transition:.2s}
+button.btn:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(124,108,240,.35)}
+button.del{border:0;background:#ffe9ee;color:var(--bad);padding:6px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+button.del:hover{background:var(--bad);color:#fff}
+button.edit{border:0;background:#ece8ff;color:var(--p);padding:6px 12px;border-radius:10px;cursor:pointer;font-weight:600;margin-right:4px}
+button.edit:hover{background:var(--p);color:#fff}
+.tw{overflow-x:auto;margin-top:16px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:.9rem}
+th{background:#f3f0ff;color:var(--p);text-align:left;padding:10px 12px;font-size:.78rem;text-transform:uppercase;letter-spacing:.5px}
+th:first-child{border-radius:12px 0 0 12px}th:last-child{border-radius:0 12px 12px 0}
+td{padding:10px 12px;border-bottom:1px solid var(--line)}
+tr:hover td{background:#faf9ff}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.78rem;font-weight:700}
+.pill.ok{background:#e1f7ec;color:var(--ok)}.pill.no{background:#ffe9ee;color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:14px}
+.stat{border-radius:18px;padding:16px;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2))}
+.stat:nth-child(2n){background:linear-gradient(135deg,var(--pink),#ffb199)}
+.stat:nth-child(3n){background:linear-gradient(135deg,#4cc9a8,#7be0c3)}
+.stat b{display:block;font-size:1.7rem}.stat span{font-size:.8rem;opacity:.95}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row input{max-width:240px}
+.result{margin-top:14px;padding:14px 16px;border-radius:16px;background:#f7f5ff;border:2px dashed var(--line);min-height:20px;line-height:1.7}
+.result.ok{border-color:#bfe9d3;background:#f0fbf6}.result.bad{border-color:#ffd0d6;background:#fff5f7;color:var(--bad)}
+.empty{color:var(--mut);text-align:center;padding:18px}
+#toast{position:fixed;right:20px;bottom:20px;max-width:380px;background:var(--bad);color:#fff;padding:14px 18px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.2);opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none;z-index:9}
+#toast.show{opacity:1;transform:none}#toast.good{background:var(--ok)}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding-bottom:24px}
+</style></head><body>
+<header><h1>Plateforme Universitaire</h1><p>Faculté des Sciences de Sfax &middot; LSI3 &middot; Architecture SOA</p></header>
+<main>
+<nav id="tabs"></nav>
+
+<section class="panel card" id="p-etudiants">
+ <h3>Gestion des étudiants</h3>
+ <form data-res="etudiants" data-fields="id:S001,nom,prenom,email,filiere,dateInscription:AAAA-MM-JJ,moyenne:number,actif:bool"></form>
+ <div class="tw"><table></table></div>
+</section>
+<section class="panel card" id="p-cours">
+ <h3>Gestion des cours</h3>
+ <form data-res="cours" data-fields="id:C001,titre,departement,credits:number,semestre:number,optionnel:bool,enseignantId:E001"></form>
+ <div class="tw"><table></table></div>
+</section>
+<section class="panel card" id="p-enseignants">
+ <h3>Gestion des enseignants</h3>
+ <form data-res="enseignants" data-fields="id:E001,nom,prenom,departement,grade:grade"></form>
+ <div class="tw"><table></table></div>
+</section>
+
+<section class="panel" id="p-soap">
+ <div class="card">
+  <h3>Délibération d'un étudiant (service SOAP)</h3>
+  <div class="row"><input id="delibId" placeholder="Id étudiant, ex. S001"><button class="btn" onclick="deliberer()">Délibérer</button></div>
+  <div class="result" id="delibOut">Aucun résultat pour le moment.</div>
+ </div>
+ <div class="card">
+  <h3>Import et validation XML contre universite.xsd (service SOAP)</h3>
+  <div class="row"><input type="file" id="xmlFile" accept=".xml"><button class="btn" onclick="validerXml()">Valider le fichier</button></div>
+  <div class="result" id="xmlOut">Choisissez un fichier XML.</div>
+ </div>
+</section>
+
+<section class="panel" id="p-rmi">
+ <div class="card">
+  <div class="row"><h3 style="margin:0">Tableau de bord (service RMI)</h3><button class="btn" onclick="stats()">Actualiser</button></div>
+  <div class="stats" id="statsOut"></div>
+ </div>
+ <div class="card">
+  <h3>Éligibilité à la bourse</h3>
+  <div class="row"><input id="bourseId" placeholder="Id étudiant, ex. S001"><button class="btn" onclick="bourse()">Vérifier</button></div>
+  <div class="result" id="bourseOut">Aucun résultat pour le moment.</div>
+ </div>
+</section>
+</main>
+<footer>SOA &middot; REST &middot; SOAP &middot; RMI</footer>
+<div id="toast"></div>
+
+<script>
+const api='/api/', GRADES=['Assistant','Maître de conférences','Professeur'];
+const $=id=>document.getElementById(id), toastEl=$('toast');
+let tt;
+function toast(msg,good){toastEl.textContent=msg;toastEl.className='show'+(good?' good':'');clearTimeout(tt);tt=setTimeout(()=>toastEl.className='',4500)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function call(url,opt){
+ try{const r=await fetch(api+url,opt);
+  if(!r.ok){const j=await r.json().catch(()=>({}));toast('Erreur '+r.status+' : '+(j.erreur||r.statusText));return null}
+  return r.status==204?true:r.json()}
+ catch(e){toast('Erreur réseau : '+e.message);return null}}
+
+const tabs=[['etudiants','Étudiants'],['cours','Cours'],['enseignants','Enseignants'],['soap','Délibération et XML'],['rmi','Tableau de bord']];
+const nav=$('tabs');
+tabs.forEach(([k,l])=>{const b=document.createElement('button');b.textContent=l;b.id='t-'+k;b.onclick=()=>show(k);nav.append(b)});
+function show(k){tabs.forEach(([t])=>{$('p-'+t).classList.toggle('on',t==k);$('t-'+t).classList.toggle('on',t==k)});
+ if(['etudiants','cours','enseignants'].includes(k))load(k);if(k=='rmi')stats()}
+
+function fieldsOf(f){return f.dataset.fields.split(',').map(s=>{const [n,t]=s.split(':');return{n,t}})}
+document.querySelectorAll('form[data-res]').forEach(f=>{
+ fieldsOf(f).forEach(({n,t})=>{
+  const l=document.createElement('label');
+  if(t=='bool'){l.className='chk';l.innerHTML='<input type="checkbox" name="'+n+'" checked> '+n}
+  else if(t=='grade'){l.textContent=n;const s=document.createElement('select');s.name=n;GRADES.forEach(g=>s.add(new Option(g,g)));l.append(s)}
+  else{l.textContent=n;const i=document.createElement('input');i.name=n;i.required=true;i.placeholder=(t&&t!='number')?t:n;if(t=='number'){i.type='number';i.step='any'}l.append(i)}
+  f.append(l)});
+ const b=document.createElement('button');b.className='btn';b.textContent='Enregistrer';f.append(b);
+ f.onsubmit=async ev=>{ev.preventDefault();const res=f.dataset.res,d={};
+  fieldsOf(f).forEach(({n,t})=>{const el=f.elements[n];d[n]=t=='bool'?el.checked:t=='number'?parseFloat(el.value):el.value});
+  const ex=await fetch(api+res+'/'+d.id).then(r=>r.ok);
+  const r=await call(ex?res+'/'+d.id:res,{method:ex?'PUT':'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+  if(r){toast(ex?'Modifié avec succès':'Créé avec succès',true);f.reset()}load(res)}});
+
+function cell(c,v){if(c=='actif'||c=='optionnel')return '<span class="pill '+(v?'ok':'no')+'">'+(v?'oui':'non')+'</span>';return esc(v)}
+async function load(res){
+ const l=await call(res);if(!l)return;
+ const f=document.querySelector('form[data-res='+res+']'),cols=fieldsOf(f).map(x=>x.n),t=document.querySelector('#p-'+res+' table');
+ if(!l.length){t.innerHTML='<tr><td class="empty">Aucune donnée.</td></tr>';return}
+ t.innerHTML='<thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'<th></th></tr></thead><tbody></tbody>';
+ const tb=t.querySelector('tbody');
+ l.forEach(e=>{const tr=tb.insertRow();tr.innerHTML=cols.map(c=>'<td>'+cell(c,e[c])+'</td>').join('')+'<td></td>';
+  const ed=document.createElement('button');ed.className='edit';ed.textContent='Modifier';
+  ed.onclick=()=>{cols.forEach(c=>{const el=f.elements[c];if(!el)return;if(el.type=='checkbox')el.checked=!!e[c];else el.value=e[c]});window.scrollTo({top:0,behavior:'smooth'})};
+  const b=document.createElement('button');b.className='del';b.textContent='Supprimer';
+  b.onclick=async()=>{if(!confirm('Supprimer '+e.id+' ?'))return;if(await call(res+'/'+e.id,{method:'DELETE'}))toast('Supprimé',true);load(res)};
+  tr.lastChild.append(ed,b)})}
+
+async function deliberer(){const o=$('delibOut'),r=await call('soap/deliberation/'+encodeURIComponent($('delibId').value.trim()));
+ if(!r){o.className='result bad';o.textContent='Délibération impossible (voir le message d\'erreur).';return}
+ const ok=r.admis=='true';o.className='result '+(ok?'ok':'bad');
+ o.innerHTML='<b>'+esc(r.idEtudiant)+'</b> &middot; moyenne <b>'+esc(r.moyenne)+'</b><br><span class="pill '+(ok?'ok':'no')+'">'+(ok?'Admis':'Ajourné')+'</span> mention : <b>'+esc(r.mention)+'</b> &middot; crédits : <b>'+esc(r.credits)+'</b>'}
+async function validerXml(){const f=$('xmlFile').files[0],o=$('xmlOut');
+ if(!f){toast('Choisissez un fichier XML');return}
+ const r=await fetch(api+'soap/valider-xml',{method:'POST',headers:{'Content-Type':'text/plain'},body:await f.text()}).catch(e=>null);
+ if(!r){toast('Erreur réseau');return}
+ const j=await r.json().catch(()=>({}));
+ o.className='result '+(r.ok?'ok':'bad');
+ o.innerHTML=r.ok?esc(j.resultat):'Document invalide :<br>'+esc(j.erreur||r.status).split(' | ').map(x=>'&bull; '+x).join('<br>')}
+async function stats(){const r=await call('statistiques'),o=$('statsOut');if(!r){o.innerHTML='';return}
+ const items=[[r.effectif,'étudiants'],[r.actifs,'actifs'],[r.moyenneGenerale.toFixed(2),'moyenne générale'],[r.tauxReussite.toFixed(0)+' %','taux de réussite'],[r.totalCredits,'crédits au total']];
+ o.innerHTML=items.map(([v,l])=>'<div class="stat"><b>'+v+'</b><span>'+l+'</span></div>').join('')}
+async function bourse(){const o=$('bourseOut'),r=await call('etudiants/'+encodeURIComponent($('bourseId').value.trim())+'/bourse');
+ if(!r){o.className='result bad';o.textContent='Vérification impossible.';return}
+ o.className='result '+(r.eligible?'ok':'bad');
+ o.innerHTML='<b>'+esc(r.etudiantId)+'</b> &middot; moyenne '+esc(r.moyenne)+' &middot; '+(r.actif?'actif':'inactif')+'<br><span class="pill '+(r.eligible?'ok':'no')+'">'+(r.eligible?'Éligible à la bourse':'Non éligible')+'</span>'}
+show('etudiants');
+</script></body></html>

@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8'?><!-- Published by XML-WS Runtime (https://github.com/eclipse-ee4j/metro-jax-ws). Runtime's version is XML-WS Runtime 4.0.2 git-revision#0264419. --><xs:schema xmlns:tns="http://univ.com/soap" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://univ.com/soap">
+
+<xs:element name="UniversiteFault" type="tns:UniversiteFault"/>
+
+<xs:element name="ValidationFault" type="tns:ValidationFault"/>
+
+<xs:element name="deliberation" type="tns:deliberation"/>
+
+<xs:element name="deliberer" type="tns:deliberer"/>
+
+<xs:element name="delibererResponse" type="tns:delibererResponse"/>
+
+<xs:element name="etudiant" type="tns:etudiant"/>
+
+<xs:element name="getEtudiant" type="tns:getEtudiant"/>
+
+<xs:element name="getEtudiantResponse" type="tns:getEtudiantResponse"/>
+
+<xs:element name="listerEtudiants" type="tns:listerEtudiants"/>
+
+<xs:element name="listerEtudiantsResponse" type="tns:listerEtudiantsResponse"/>
+
+<xs:element name="validerEtImporterXml" type="tns:validerEtImporterXml"/>
+
+<xs:element name="validerEtImporterXmlResponse" type="tns:validerEtImporterXmlResponse"/>
+
+<xs:element name="xpath" type="tns:xpath"/>
+
+<xs:element name="xpathResponse" type="tns:xpathResponse"/>
+
+<xs:complexType name="validerEtImporterXml">
+<xs:sequence>
+<xs:element name="xml" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="validerEtImporterXmlResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="ValidationFault">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="xpath">
+<xs:sequence>
+<xs:element name="expression" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="xpathResponse">
+<xs:sequence>
+<xs:element name="return" type="xs:string" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="UniversiteFault">
+<xs:sequence>
+<xs:element name="message" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="listerEtudiants">
+<xs:sequence/>
+</xs:complexType>
+
+<xs:complexType name="listerEtudiantsResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:etudiant" minOccurs="0" maxOccurs="unbounded"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="etudiant">
+<xs:sequence>
+<xs:element name="nom" type="xs:string" minOccurs="0"/>
+<xs:element name="prenom" type="xs:string" minOccurs="0"/>
+<xs:element name="email" type="xs:string" minOccurs="0"/>
+<xs:element name="filiere" type="xs:string" minOccurs="0"/>
+<xs:element name="dateInscription" type="tns:dateInscription" minOccurs="0"/>
+<xs:element name="moyenne" type="xs:double"/>
+</xs:sequence>
+<xs:attribute name="id" type="xs:string"/>
+<xs:attribute name="actif" type="xs:boolean" use="required"/>
+</xs:complexType>
+
+<xs:complexType name="dateInscription">
+<xs:sequence>
+<xs:element name="jour" type="xs:int"/>
+<xs:element name="mois" type="xs:int"/>
+<xs:element name="annee" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="getEtudiant">
+<xs:sequence>
+<xs:element name="id" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="getEtudiantResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:etudiant" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="deliberer">
+<xs:sequence>
+<xs:element name="id" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="delibererResponse">
+<xs:sequence>
+<xs:element name="return" type="tns:deliberation" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="deliberation">
+<xs:sequence>
+<xs:element name="idEtudiant" type="xs:string" minOccurs="0"/>
+<xs:element name="moyenne" type="xs:double"/>
+<xs:element name="admis" type="xs:boolean"/>
+<xs:element name="mention" type="xs:string" minOccurs="0"/>
+<xs:element name="credits" type="xs:int"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>
